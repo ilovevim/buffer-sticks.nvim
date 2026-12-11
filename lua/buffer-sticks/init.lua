@@ -122,9 +122,12 @@ function M.setup(opts)
 		end,
 	})
 
-	vim.api.nvim_create_autocmd({ "BufModifiedSet", "TextChanged", "TextChangedI", "BufWritePost" }, {
+	vim.api.nvim_create_autocmd({ "OptionSet", "TextChanged", "TextChangedI", "BufWritePost" }, {
 		group = augroup,
-		callback = function()
+		callback = function(args)
+			if args.event == "OptionSet" and args.match ~= "modified" then
+				return
+			end
 			vim.schedule(function()
 				if state.visible then
 					render.render()
